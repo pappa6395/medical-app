@@ -14,7 +14,7 @@ const page = async () => {
     
   return (
 
-    <div className='p-8'>
+    <div className='p-8 dark:bg-green-800'>
         <FindDoctorPanel doctors={allDoctors} title={"Find Doctors"}/>
     </div>
 

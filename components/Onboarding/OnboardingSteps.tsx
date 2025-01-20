@@ -24,7 +24,7 @@ const OnboardingSteps = ({
   doctorProfile: DoctorProfile | null;
 }) => {
 
-  //console.log("Onboarding Steps ID:", id);
+  console.log("Onboarding Steps ID:", id);
 
   const pathname = usePathname()
   const params = useSearchParams()
@@ -36,7 +36,7 @@ const OnboardingSteps = ({
     doctorProfileId,
     resumingDoctorData
 } = useOnBoardingContext()
-
+  
   const steps = [
     {
       title: "Bio Data",
@@ -48,7 +48,7 @@ const OnboardingSteps = ({
           page={page}
           userId={id}
           nextPage={"profile"}
-          formId={doctorProfile?.id? doctorProfileId : resumingDoctorData.id}
+          formId={doctorProfile?.id ? doctorProfileId : resumingDoctorData.id}
           doctorProfile={doctorProfile} 
         />
     },
@@ -62,7 +62,7 @@ const OnboardingSteps = ({
           page={page}
           userId={id}
           nextPage={"contact"}
-          formId={doctorProfile?.id? doctorProfileId : resumingDoctorData.id}
+          formId={doctorProfile?.id ? doctorProfileId : resumingDoctorData.id}
           doctorProfile={doctorProfile} 
         />
     },
@@ -76,7 +76,7 @@ const OnboardingSteps = ({
           page={page}
           userId={id}
           nextPage={"education"}
-          formId={doctorProfile?.id? doctorProfileId : resumingDoctorData.id}
+          formId={doctorProfile?.id ? doctorProfileId : resumingDoctorData.id}
           doctorProfile={doctorProfile}  
         />
     },
@@ -91,7 +91,7 @@ const OnboardingSteps = ({
           userId={id}
           nextPage={"practice"}
           specialties={specialties} 
-          formId={doctorProfile?.id? doctorProfileId : resumingDoctorData.id}
+          formId={doctorProfile?.id ? doctorProfileId : resumingDoctorData.id}
           doctorProfile={doctorProfile} 
         />
     },
@@ -105,7 +105,7 @@ const OnboardingSteps = ({
           page={page}
           userId={id}
           nextPage={"additional"}
-          formId={doctorProfile?.id? doctorProfileId : resumingDoctorData.id}
+          formId={doctorProfile?.id ? doctorProfileId : resumingDoctorData.id}
           doctorProfile={doctorProfile} 
         />
     },
@@ -119,7 +119,7 @@ const OnboardingSteps = ({
           page={page}
           userId={id}
           nextPage="final"
-          formId={doctorProfile?.id? doctorProfileId : resumingDoctorData.id}
+          formId={doctorProfile?.id ? doctorProfileId : resumingDoctorData.id}
           doctorProfile={doctorProfile} 
         />
     },
@@ -149,16 +149,18 @@ const OnboardingSteps = ({
           })}
       </div>
       <div className="col-span-full sm:col-span-9 p-4">
-        {trackingNumber || resumingDoctorData?.trackingNumber && (
-          <p className='text-sm text-teal-600'>
-          Your tracking number: 
-          <span className='font-bold'>
-            {trackingNumber ? trackingNumber : resumingDoctorData?.trackingNumber}
-          </span> 
-          <span className='text-xs'>Use this to resume application or
-          check status of application</span>
-          </p>
-        )}
+        <div className='pb-4 text-xl font-semibold'>
+          {trackingNumber || resumingDoctorData?.trackingNumber && (
+            <p className='text-sm text-teal-600'>
+            Your tracking number: 
+            <span className='font-bold'>
+              {trackingNumber ? trackingNumber : resumingDoctorData?.trackingNumber}
+            </span> 
+            <span className='text-xs'>Use this to resume application or
+            check status of application</span>
+            </p>
+          )}
+        </div>
         {currentStep?.component}
       </div>
     </div>

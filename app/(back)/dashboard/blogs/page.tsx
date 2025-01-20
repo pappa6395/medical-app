@@ -12,7 +12,7 @@ export default async function page() {
   const blogs: IBlog[] = (await getBlogs()) || [];
 
   return (
-    <div className="p-8">
+    <div className="p-4 sm:p-8">
       <TableHeader
         title="Blogs"
         linkTitle="Add Blog"
@@ -20,7 +20,7 @@ export default async function page() {
         data={blogs}
         model="blog"
       />
-      <div className="py-8">
+      <div className="py-4 sm:py-8">
         <DataTable data={blogs} columns={columns} />
       </div>
     </div>

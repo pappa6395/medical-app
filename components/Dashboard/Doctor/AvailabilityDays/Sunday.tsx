@@ -66,7 +66,10 @@ const Sunday = ({profile, day}: {profile: any; day: string }) => {
                     doctorProfileId: profile.id,
                 };
                 await createAvailability(data)
-                toast.success("Availability created successfully")
+                toast.success("Availability created successfully");
+                setTimeout(() => {
+                    window.location.reload();
+                },500);
  
             }
 

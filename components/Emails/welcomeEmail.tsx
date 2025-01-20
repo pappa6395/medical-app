@@ -31,13 +31,13 @@ export const WelcomeEmail = ({
     <title>{previewText}</title>
     <Body style={main}>
       <Container style={container}>
-        <Image
-          src="https://utfs.io/f/nZhGQ10Fr4u8aJ1TryUsPG2nKqBJiw4H8W6kz3yv7YgLVSQN"
-          width={100}
-          height={32}
+        <Img
+          src="/Medical-Care Logo2.png"
+          width={50}
+          height={50}
           alt="Claridy"
+          className="size-6"
         />
- 
         <Text style={title}>
           <strong>@{firstName}</strong>, thank you for Joining Us
         </Text>

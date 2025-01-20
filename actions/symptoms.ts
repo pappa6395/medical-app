@@ -281,6 +281,4 @@ export async function deleteSymptom(id: string) {
 
     }
 
-
-
 };

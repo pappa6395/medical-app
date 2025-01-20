@@ -29,8 +29,8 @@ const ServicePanel = ({
 
   return (
 
-    <div className='grid justify-start'>
-        <div className='flex gap-4 items-center pb-5 ml-3'>
+    <div className='grid'>
+        <div className='flex justify-start items-center pb-5 ml-3 mt-auto'>
             <h1 
                 className='scroll-m-20 text-3xl font-extrabold 
                 tracking-tight lg:text-4xl capitalize'
@@ -64,21 +64,23 @@ const ServicePanel = ({
                 </DropdownMenu>
             </div>
         </div>
-        <div className='w-full mx-auto grid grid-cols-12 gap-6 lg:gap-10'>
-            <div className='hidden md:block md:col-span-4 shadow border border-gray-200/50 rounded-sm p-6'>
+        <div className='w-full grid grid-cols-12 justify-center gap-4 lg:gap-10'>
+            <div className='hidden md:block md:col-span-3 shadow border 
+            border-gray-200/50 rounded-sm p-6 dark:bg-emerald-900 overflow-scroll'>
                 <h2 className='scroll-m-20 text-xl font-semibold 
                 tracking-tight lg:text-2xl capitalize'
                 >
                     Other Symptoms
                 </h2>
                 {symptoms && symptoms.length > 0 && (
-                    <div className='py-3 flex flex-col text-base gap-4'>
+                    <div className='py-3 flex flex-col text-sm gap-2'>
                         {symptoms.map((symptom) => {
                             return (
                                 <Link 
                                     href={`/symptom/${symptom.slug}?id=${symptom.id}`}
                                     key={symptom.id} 
-                                    className='hover:text-blue-600'
+                                    className='hover:text-blue-600 font-medium
+                                    text-lg py-3'
                                 >
                                     {symptom.title}
                                 </Link>
@@ -87,15 +89,15 @@ const ServicePanel = ({
                     </div>
                 )}
             </div>
-                <div className='col-span-8 grid grid-cols-1 md:grid-cols-2 gap-4'>
-                    {doctors && doctors.length > 0 ? (
-                        doctors.map((doctor) => {
-                            return (
-                            <DoctorCard key={doctor.id} doctor={doctor} />
-                            )
-                        })
-                    ) : "No doctor available in this category."} 
-                </div>
+            <div className='col-span-9 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4'>
+                {doctors && doctors.length > 0 ? (
+                    doctors.map((doctor) => {
+                        return (
+                        <DoctorCard key={doctor.id} doctor={doctor} />
+                        )
+                    })
+                ) : "No doctor available in this category."} 
+            </div>
            
            
         </div>

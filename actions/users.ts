@@ -13,7 +13,7 @@ import { Resend } from "resend";
 
 export async function createUser(submittedData: RegisterInputProps) {
 
-    console.log(submittedData);
+    console.log("Payload checked:",submittedData);
     const { fullName, email, phone, password, role, plan} = submittedData
 
     const inputPlan: string | string[] | undefined = plan;

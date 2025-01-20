@@ -1,12 +1,8 @@
 
 import { PageProps } from '@/.next/types/app/api/auth/[...nextauth]/route'
 import { getDoctorsByServiceSlug, getOtherDoctorServicesByService } from '@/actions/doctors'
-import DoctorCard from '@/components/DoctorCard'
 import ServicePanel from '@/components/ServicePanel'
 import generateSlug from '@/utils/generateSlug'
-import { Doctor } from '@/utils/types'
-import { Service } from '@prisma/client'
-import Link from 'next/link'
 import React from 'react'
 
 
@@ -41,15 +37,12 @@ const page = async ({
             doctorProfile: doctor,
         }
     })
-    //console.log("Doctor Service:", doctorService);
     
     const otherServices = (await getOtherDoctorServicesByService(serviceSlug))?.data || []
-   // console.log("Other Services:", otherServices);
-    
 
   return (
 
-    <div className='p-8'>
+    <div className='p-8 dark:bg-green-800'>
         <ServicePanel doctors={doctorService} services={otherServices} title={title} />
     </div>
 

@@ -8,12 +8,12 @@ import React from 'react'
 
 const page = async () => {
   
-   const session = await getServerSession(authOptions)
-      const id = session?.user.id
+    const session = await getServerSession(authOptions)
+    const id = session?.user.id
   
-      if (id) {
-          redirect(`/onboarding/${id}`)
-      }
+      // if (id) {
+      //     redirect(`/onboarding/${id}`)
+      // }
 
   return (
 

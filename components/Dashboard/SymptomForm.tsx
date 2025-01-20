@@ -115,7 +115,7 @@ const SymptomForm = ({title, initialData}: {title: string; initialData?: Partial
   return (
 
     <div className="w-full max-w-xl mx-auto shadow-sm rounded-md m-3 border border-gray-200">
-        <div className="flex item-center justify-between px-6 border-b border-gray-200 py-4">
+        <div className="flex item-center justify-between md:px-6 px-3 border-b border-gray-200 py-4">
             <h1 className="scroll-m-20 text-3xl 
             font-semibold tracking-wide first:mt-0 mb-2">
                 {title}

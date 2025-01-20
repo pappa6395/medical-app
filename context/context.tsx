@@ -41,8 +41,6 @@ interface IOnBoardingContextData {
     setResumeAdditionalData: (data: AdditionalInfoFormProps) => void;
 
 }
-
-
 const initialBioData = {
     firstName: "",
     lastName: "",

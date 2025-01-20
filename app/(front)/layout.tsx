@@ -11,7 +11,7 @@ const Layout =  async ({children}:{children:ReactNode}) => {
   const session = await getServerSession(authOptions);
   
   return (
-    <div className='h-full'>
+    <div className='min-h-screen'>
         <SiteHeader session={session} />
           {children}
         <Footer />

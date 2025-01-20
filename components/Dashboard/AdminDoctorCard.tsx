@@ -9,7 +9,7 @@ import Image from 'next/image';
 import pdfIcon from '@/public/pdf.png'
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
-import { CalendarCheck, Check, CircleEllipsis, CircleX, History } from 'lucide-react';
+import { BookUser, CalendarCheck, CalendarDays, Check, CircleEllipsis, CircleX, Dumbbell, FileBadge, Globe, GraduationCap, History, Library, Mail, Microscope } from 'lucide-react';
 import { timeAgo } from '@/utils/timeAgo';
 import { formatCreatedDate } from '@/utils/formattedDate';
 
@@ -44,9 +44,9 @@ const AdminDoctorCard = ({
                     {doctor?.email} | {doctor?.phone}
                 </h2>
             </div>
-            <div className='flex flex-col items-center'>
+            <div className='flex flex-col'>
                 <ApproveBtn status={status} profileId={doctor?.doctorProfile?.id}/>
-                <h2 className='scroll-m-20 text-lg 
+                <h2 className='hidden md:block scroll-m-20 text-lg 
                 font-normal tracking-tight first:mt-0'>
                      Appointments ({appointments.length.toString().padStart(2,'0')})
                 </h2>
@@ -54,21 +54,36 @@ const AdminDoctorCard = ({
         </div>
         <div className="w-full">
             <Tabs defaultValue="doctordetails" className="w-full">
-                <TabsList>
-                    <TabsTrigger value="doctordetails">Doctor Details</TabsTrigger>
-                    <TabsTrigger value="educationinfo">Education Info </TabsTrigger>
-                    <TabsTrigger value="practiceinfo">Practice Info </TabsTrigger>
-                    <TabsTrigger value="additionalinfo">Additional info </TabsTrigger>
-                    <TabsTrigger value="appointments">Appointments </TabsTrigger>
+                <TabsList className='gap-3 md:gap-0'>
+                    <TabsTrigger value="doctordetails">
+                        <span className='hidden md:block'>Doctor Details</span>
+                        <BookUser className='block md:hidden size-4' />
+                    </TabsTrigger>
+                    <TabsTrigger value="educationinfo">
+                        <span className='hidden md:block'>Education Info</span>
+                        <GraduationCap className='block md:hidden size-4' />
+                    </TabsTrigger>
+                    <TabsTrigger value="practiceinfo">
+                        <span className='hidden md:block'>Practice Info</span>
+                        <Dumbbell className='block md:hidden size-4' />
+                    </TabsTrigger>
+                    <TabsTrigger value="additionalinfo">
+                        <span className='hidden md:block'>Practice Info</span>
+                        <Library className='block md:hidden size-4' />
+                    </TabsTrigger>
+                    <TabsTrigger value="appointments">
+                        <span className='hidden md:block'>Appointments</span>
+                        <CalendarDays className='block md:hidden size-4' />
+                    </TabsTrigger>
                 </TabsList>
                 <TabsContent value="doctordetails">
                     <div className="grid">
-                        <div className="p-4">
+                        <div className="py-2 p-0 md:p-4">
                             <h2 className="text-sm tracking-widest 
                             uppercase border-b pb-2 mb-1"
                             >Bio Data
                             </h2>
-                            <div className="grid grid-cols-2 gap-4 py-2">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-2">
                                 <div className="flex items-center divide-x-2 divide-gray-300">
                                     <span className="mr-3 tracking-wider font-semibold 
                                     text-slate-700"
@@ -116,7 +131,7 @@ const AdminDoctorCard = ({
                                 </div>
                             </div>
                         </div>
-                        <div className="p-4">
+                        <div className="p-0 md:p-4">
                             <h2 className="text-sm tracking-widest 
                             uppercase border-b pb-2 mb-1"
                             >Profile Information
@@ -160,12 +175,12 @@ const AdminDoctorCard = ({
                 </TabsContent>
                 <TabsContent value="educationinfo">
                     <div className="grid">
-                        <div className="p-4">
+                        <div className="py-2 p-0 md:p-4">
                             <h2 className="text-sm tracking-widest 
                             uppercase border-b pb-2 mb-1"
                             >Education Information
                             </h2>
-                            <div className="grid grid-cols-2 gap-4 py-2">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-2">
                                 <div className="flex items-center divide-x-2 divide-gray-300">
                                     <span className="mr-3 tracking-wider font-semibold 
                                     text-slate-700"
@@ -198,7 +213,7 @@ const AdminDoctorCard = ({
                                     text-slate-700"
                                     >Other Specialties
                                     </span>
-                                    <div className="flex w-auto gap-4 p-1">
+                                    <div className="flex flex-col md:flex-row w-[300px] md:w-auto gap-4 p-1">
                                         {doctor?.doctorProfile?.otherSpecialties 
                                         && doctor?.doctorProfile?.otherSpecialties.map((item,i) => {
                                             return (
@@ -214,7 +229,7 @@ const AdminDoctorCard = ({
                                     text-slate-700"
                                     >Academic Documents
                                     </span>
-                                    <div className="flex w-auto gap-4 p-1">
+                                    <div className="flex w-[300px] md:w-auto gap-4 p-1 overflow-hidden">
                                         {doctor?.doctorProfile?.boardCertificates 
                                         && doctor?.doctorProfile?.boardCertificates.map((item,i) => {
                                             return (
@@ -226,7 +241,9 @@ const AdminDoctorCard = ({
                                                         height={18}
                                                         className="h-4 w-4 mt-1"
                                                     />
-                                                    {item}
+                                                    <Link href={`${item}`}>
+                                                        {item}
+                                                    </Link>
                                                 </div>
                                             )
                                         })}
@@ -238,12 +255,12 @@ const AdminDoctorCard = ({
                 </TabsContent>
                 <TabsContent value="practiceinfo">
                     <div className="grid">
-                        <div className="p-4">
+                        <div className="p-0 md:p-4">
                             <h2 className="text-sm tracking-widest 
                             uppercase border-b pb-2 mb-1"
                             >Practice Information
                             </h2>
-                            <div className="grid grid-cols-2 gap-4 py-2">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-2">
                                 <div className="flex items-center divide-x-2 divide-gray-300">
                                     <span className="mr-3 tracking-wider font-semibold 
                                     text-slate-700"
@@ -298,20 +315,22 @@ const AdminDoctorCard = ({
                                         {doctor?.doctorProfile?.insuranceAccepted}
                                     </span>
                                 </div>
-                                <div className="flex items-center col-span-full divide-x-2 divide-gray-300">
+                                <div className="flex items-center col-span-full md:divide-x-2 divide-gray-300">
                                     <span className="mr-3 tracking-wider font-semibold 
-                                    text-slate-700"
+                                    text-slate-700 hidden md:block"
                                     >Hospital Email Address
                                     </span>
+                                    <Mail className='block md:hidden size-6' />
                                     <span className="px-2">
                                         {doctor?.doctorProfile?.hospitalEmailAddress}
                                     </span>
                                 </div>
-                                <div className="flex items-center col-span-full divide-x-2 divide-gray-300">
+                                <div className="flex items-center col-span-full md:divide-x-2 divide-gray-300">
                                     <span className="mr-3 tracking-wider font-semibold 
-                                    text-slate-700"
+                                    text-slate-700 hidden md:block"
                                     >Hospital Website address
                                     </span>
+                                    <Globe className='block md:hidden size-6' />
                                     <span className="px-2">
                                         {doctor?.doctorProfile?.hospitalWebsite}
                                     </span>
@@ -321,7 +340,7 @@ const AdminDoctorCard = ({
                                     text-slate-700"
                                     >Hospital Services
                                     </span>
-                                    <div className="flex w-auto gap-4 p-1">
+                                    <div className="flex md:flex-row flex-col w-[300px] md:w-auto gap-4 md:p-1">
                                         {doctor?.doctorProfile?.servicesOffered && 
                                         doctor?.doctorProfile?.servicesOffered.map((item,i) => {
                                             return (
@@ -338,12 +357,12 @@ const AdminDoctorCard = ({
                 </TabsContent>
                 <TabsContent value="additionalinfo">
                     <div className="grid">
-                        <div className="p-4">
+                        <div className="p-0 md:p-4">
                             <h2 className="text-sm tracking-widest 
                             uppercase border-b pb-2 mb-1"
                             >Additional Informaiton
                             </h2>
-                            <div className="grid grid-cols-2 gap-4 py-2">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-2">
                                 <div className="col-span-full">
                                     <span className="mr-3 tracking-wider font-semibold 
                                     text-slate-700"
@@ -356,20 +375,22 @@ const AdminDoctorCard = ({
                                     </div>
                                     
                                 </div>
-                                <div className="flex items-center col-span-full divide-x-2 divide-gray-300">
+                                <div className="flex items-center col-span-full md:divide-x-2 divide-gray-300">
                                     <span className="mr-3 tracking-wider font-semibold 
-                                    text-slate-700"
+                                    text-slate-700 hidden md:block"
                                     >Published Works or Research
                                     </span>
+                                    <Microscope className='block md:hidden size-6'/>
                                     <span className="px-2">
                                         {doctor?.doctorProfile?.research}
                                     </span>
                                 </div>
-                                <div className="flex items-center col-span-full divide-x-2 divide-gray-300">
+                                <div className="flex items-center col-span-full md:divide-x-2 divide-gray-300">
                                     <span className="mr-3 tracking-wider font-semibold 
-                                    text-slate-700"
+                                    text-slate-700 hidden md:block"
                                     >Accomplishments or awards
                                     </span>
+                                    <FileBadge className="block md:hidden size-6" />
                                     <span className="px-2">
                                         {doctor?.doctorProfile?.accomplishments}
                                     </span>
@@ -377,9 +398,9 @@ const AdminDoctorCard = ({
                                 <div className="space-y-3 col-span-full">
                                     <span className="mr-3 tracking-wider font-semibold 
                                     text-slate-700"
-                                    >Academic Documents
+                                    >Additional Documents
                                     </span>
-                                    <div className="flex w-auto gap-4 p-1">
+                                    <div className="flex w-[300px] md:w-auto gap-4 p-1 overflow-hidden">
                                         {doctor?.doctorProfile?.additionalDocuments 
                                         && doctor?.doctorProfile?.additionalDocuments.map((item,i) => {
                                             return (
@@ -391,7 +412,9 @@ const AdminDoctorCard = ({
                                                         height={18}
                                                         className="h-4 w-4 mt-1"
                                                     />
-                                                    {item}
+                                                    <Link href={`${item}`}>
+                                                        {item}
+                                                    </Link>
                                                 </div>
                                             )
                                         })}
@@ -402,7 +425,7 @@ const AdminDoctorCard = ({
                     </div>  
                 </TabsContent>
                 <TabsContent value="appointments">
-                    <div className="grid grid-cols-2">
+                    <div className="grid grid-cols-1 md:grid-cols-2">
                         {appointments.map((item) => {
                         return (
                         <div key={item.id} className="grid col-span-1 mt-2 mr-4 cursor-pointer">

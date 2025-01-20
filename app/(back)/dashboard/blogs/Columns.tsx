@@ -25,35 +25,35 @@ import ImageColumn from "@/components/dataTableColumns/ImageColumn";
 
 export const columns: ColumnDef<IBlog>[] = [
   {
-    id: "select",
-    header: ({ table }) => (
-      <Checkbox
-        checked={
-          table.getIsAllPageRowsSelected() ||
-          (table.getIsSomePageRowsSelected() && "indeterminate")
-        }
-        onCheckedChange={(value) => table.toggleAllPageRowsSelected(!!value)}
-        aria-label="Select all"
-      />
-    ),
-    cell: ({ row }) => (
-      <Checkbox
-        checked={row.getIsSelected()}
-        onCheckedChange={(value) => row.toggleSelected(!!value)}
-        aria-label="Select row"
-      />
-    ),
-    enableSorting: false,
-    enableHiding: false,
-  },
-  {
     accessorKey: "imageUrl",
-    header: "Blog Image",
-    cell: ({ row }) => <ImageColumn row={row} accessorKey={"imageUrl"} />,
+    header: ({ column }) => {
+      return (
+        <p>Image</p>
+      )
+    },
+    cell: ({ row }) => {
+      return (
+        <div className="">
+          <ImageColumn row={row} accessorKey={"imageUrl"} />
+        </div>
+      )
+    },
   },
   {
     accessorKey: "title",
-    header: ({ column }) => <SortableColumn column={column} title="Title" />,
+    header: ({ column }) => {
+      return (
+        <div className="hidden sm:block">
+          <SortableColumn column={column} title="Title" />
+        </div>
+      )
+    },
+    cell: ({ row }) => {
+      const blog = row.original;
+      return (
+        <p className="hidden sm:block">{blog.title}</p>
+      )
+    },
   },
   {
     accessorKey: "category",
@@ -61,7 +61,9 @@ export const columns: ColumnDef<IBlog>[] = [
     cell: ({ row }) => {
       const blog = row.original;
       return (
-        <h2 className="">{blog.category.title}</h2>
+        <div className="w-[80px] sm:w-full">
+          <h2 className="text-wrap">{blog.category.title}</h2>
+        </div>
       )
     },
   },
@@ -75,18 +77,18 @@ export const columns: ColumnDef<IBlog>[] = [
           <Dialog>
             <DialogTrigger asChild>
               <Button className="text-xs" variant="outline">
-                View Blog
+                View
               </Button>
             </DialogTrigger>
-            <DialogContent>
+            <DialogContent className="w-[300px] sm:w-auto flex flex-col mr-2">
               <DialogHeader>
-                <DialogTitle>Blog: {blog.title}</DialogTitle>
+                <DialogTitle className="pt-2">Blog: {blog.title}</DialogTitle>
                 <DialogDescription className="py-4">
                   {blog.summary}
                   <Link
                     target="_blank"
                     href={`/blogs/${blog.slug}`}
-                    className="flex items-center gap-2 "
+                    className="flex items-center gap-2 py-2"
                     >
                     <ExternalLink className="text-blue-500"/>
                     <span className="font-semibold">View</span>to{" "} Blog Details
@@ -101,8 +103,20 @@ export const columns: ColumnDef<IBlog>[] = [
   },
   {
     accessorKey: "createdAt",
-    header: "Date Created",
-    cell: ({ row }) => <DateColumn row={row} accessorKey="createdAt" />,
+    header: ({ column }) => {
+      return (
+        <div className="hidden sm:block">
+          <SortableColumn column={column} title="Date created" />
+        </div>
+      )
+    },
+    cell: ({ row }) => {
+      return (
+        <div className="hidden sm:block">
+          <DateColumn row={row} accessorKey="createdAt" />
+        </div>
+      )
+    },
   },
   {
     id: "actions",

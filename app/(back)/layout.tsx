@@ -21,7 +21,7 @@ const Layout = async ({children}:{children:ReactNode}) => {
         <SideBar session={session} />
         <div className='flex flex-col'>
           <NavBar session={session} />
-          <div className='p-4'>
+          <div className='p-1 py-2 md:py-0 md:p-4'>
             {children}
           </div>   
         </div>

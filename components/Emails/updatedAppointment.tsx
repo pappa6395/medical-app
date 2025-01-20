@@ -33,7 +33,7 @@ export const UpdatedAppointmentEmail = ({
     <title>{subject}</title>
     <Body style={main}>
       <Container style={container}>
-        <Image
+        <Img
           src="https://utfs.io/f/nZhGQ10Fr4u8aJ1TryUsPG2nKqBJiw4H8W6kz3yv7YgLVSQN"
           width={100}
           height={32}

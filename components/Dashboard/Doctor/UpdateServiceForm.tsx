@@ -23,7 +23,6 @@ const UpdateServiceForm = ({
     profile: DoctorProfile | undefined | null;
 }) => {
 
-    console.log("profile:", profile?.id);
     const profileId = profile?.id
     const initialPrice = profile?.hourlyWage
 
@@ -189,7 +188,7 @@ const UpdateServiceForm = ({
                                     name="hourlyWage"
                                     type="number"
                                     placeholder="100"
-                                    value={initialPrice || 100}
+                                    value={selectedPrice || 100}
                                     onChange={(e) => setSelectedPrice(+e.target.value)}
                                     className="block flex-1 border-0 bg-transparent
                                     dark:text-slate-50

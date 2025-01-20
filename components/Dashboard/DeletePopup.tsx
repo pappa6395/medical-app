@@ -28,7 +28,7 @@ export default function DeletePopup ({ handleDelete, title, id}: DeletePopupProp
                         <Trash className="w-4 h-4 text-red-500 hover:text-red-600">Delete</Trash>
                     </button>
             </AlertDialogTrigger>
-                <AlertDialogContent>
+                <AlertDialogContent className="w-[300px] md:w-full">
                     <AlertDialogHeader>
                         <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
                         <AlertDialogDescription>

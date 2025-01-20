@@ -14,7 +14,7 @@ export default async function AccountPanel() {
   const users: User[] = (await getUsers()) || [];
 
   return (
-    <div className="p-2">
+    <div className="sm:p-2">
       <TableHeader
         disabled
         title="Accounts"

@@ -55,19 +55,11 @@ export default function TrackingForm() {
       // Save this to the context API
       setResumingDoctorData(res?.data ?? {})
 
-      // Navigate to the next page
-      // setDoctorProfileId(res.data?.doctorProfileId?? "")
-      // setPage(res.data?.page?? "")
-      // setIsLoading(false);
-      // setShowNotification(false);
       if (res?.status === 404) {
         setShowNotification(true);
         console.log("No application found with this tracking number");
         
       } else if (res?.status === 200) {
-        // setUserId(res.data?.userId?? "")
-        // setMatchedNumber(true)
-        // setPage(res.data?.page?? "")
         toast.success("Reteiving your application successfully")
         router.push(`/onboarding/${res.data?.userId}?page=${res.data?.page}`)
       }

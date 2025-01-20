@@ -80,7 +80,7 @@ const MultiFileUpload = ({
                                 <div className='flex flex-col truncate'>
                                     <Link href={file.url} target="_blank" className="line-clamp-1 ps-2">{file.title}</Link>
                                     {file.size && file.size > 0 ? (
-                                        <span className='text-gray-500 ps-2'>{formatBytes(file.size)}KB</span>
+                                        <span className='text-gray-500 ps-2'>{formatBytes(file.size)}</span>
                                     ) : ""}
                                 </div>
                             </div>

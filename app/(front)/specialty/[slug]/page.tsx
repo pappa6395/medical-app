@@ -1,12 +1,9 @@
 
 import { PageProps } from '@/.next/types/app/api/auth/[...nextauth]/route'
 import { getDoctorsBySpecialtySlug, getOtherDoctorSpecialtiesBySpecialty } from '@/actions/doctors'
-import DoctorCard from '@/components/DoctorCard'
 import SpecialtyPanel from '@/components/SpecialtyPanel'
 import generateSlug from '@/utils/generateSlug'
-import Link from 'next/link'
 import React from 'react'
-
 
 
 const page = async ({
@@ -34,15 +31,13 @@ const page = async ({
             doctorProfile: doctor,
         }
     })
-    //console.log("Doctor specialty:", doctorSpecialty);
     
     const otherSpecialties = (await getOtherDoctorSpecialtiesBySpecialty(specialtySlug))?.data || []
-   // console.log("Other specialtys:", otherSpecialties);
     
 
   return (
 
-    <div className='p-8'>
+    <div className='p-8 dark:bg-green-800'>
         <SpecialtyPanel doctors={doctorSpecialty} specialties={otherSpecialties} title={title}/>
     </div>
 

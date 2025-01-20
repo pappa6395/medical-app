@@ -30,7 +30,7 @@ const page = async() => {
           <div className='flex items-center justify-between gap-4'>
             <PanelHeader title={"Specialties"} count={+(specialties.length).toString().padStart(2,"0")} icon={Landmark}/>
             <span className='lg:hidden'>
-              <NewLinkButton title="New Specialty" href="/dashboard/specialties/new"/>
+              <NewLinkButton title="New" href="/dashboard/specialties/new"/>
             </span>
           </div>
         <div className='px-3'>

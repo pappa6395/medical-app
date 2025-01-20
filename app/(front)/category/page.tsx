@@ -4,9 +4,8 @@ import { PageProps } from '@/.next/types/app/(front)/category/page'
 import { getService } from '@/actions/services'
 import { getDoctors } from '@/actions/users'
 import CategoryPanel from '@/components/CategoryPanel'
-import DoctorCard from '@/components/DoctorCard'
-import { Menu } from 'lucide-react'
-import Link from 'next/link'
+import { Doctor } from '@/utils/types'
+import { Service } from '@prisma/client'
 import React from 'react'
 
 
@@ -19,19 +18,28 @@ const page = async ({
     const { mode } = await searchParams
     console.log("Mode:", mode);
     
-    const allDoctors = (await getDoctors()) || [];
-    
+      let allDoctors = [] as Doctor[]
+    try {
+      allDoctors = (await getDoctors()) || [];
+    } catch (err) {
+      console.log("Failed to fetch doctor data:", err);
+    }
+
     const doctors = allDoctors.filter(
     (doctor) => doctor.doctorProfile?.operationMode === mode);
 
-    const services = (await getService()).data || []
-
-    // const doctorsMode: any = doctors.find(doctor => doctor.doctorProfile?.operationMode === mode);
-    // const otherMode = (await getDoctorCategoryByDoctorMode(doctorsMode))?.data || []
+      let services = [] as Service[];
+    try {
+      services = (await getService()).data || []
+    } catch (err) {
+      console.log("Failed to fetch services:", err);
+      
+    }
+    
     
   return (
 
-    <div className='p-8'>
+    <div className='p-8 dark:bg-green-800'>
         <CategoryPanel mode={mode} doctors={doctors} services={services}/>
     </div>
 

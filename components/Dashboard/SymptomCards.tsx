@@ -15,7 +15,7 @@ const SymptomCards = ({symptoms}: {symptoms: Symptom}) => {
     const handleDelete = async (id: string) => {
 
         await deleteSymptom(id)
-        toast.success("Specialty deleted successfully!")
+        toast.success("Symptom deleted successfully!")
     }
 
   return ( 

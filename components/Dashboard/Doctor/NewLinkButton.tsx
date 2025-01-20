@@ -17,7 +17,7 @@ const NewLinkButton = ({
 
     <>
         <Button className='text-sm' variant={"outline"} asChild>
-            <Link href={href}>
+            <Link href={href} >
                 <Plus className='w-4 h-4 mr-2'/>
                 {title}
             </Link>

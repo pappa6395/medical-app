@@ -52,17 +52,11 @@ export default function RegisterAuth({ role="USER", plan="", ...props }: UserAut
     setFormData((prev) => ({ ...prev, [name]:value}));
   };
 
-  const validate = () => {
-    const newErrors: Partial<RegisterInputProps> = {
-      fullName: "",
-      email: "",
-      phone: "",
-      password: "",
-    };
-
+  const validate = (formData: RegisterInputProps) => {
+    const newErrors: Partial<RegisterInputProps> = {}
+      
     if (!formData.fullName) newErrors.fullName = "Fullname is required.";
     if (!formData.email) newErrors.email = "Email is required.";
-    else if (!/\S+@\S+\.\S+/.test(formData.email)) newErrors.email = "Invalid email.";
     if (!formData.phone) newErrors.phone = "Phone number is required.";
     if (!formData.password) newErrors.password = "Password is required.";
     else if (formData.password.length < 6) newErrors.password = "Password must be at least 6 characters."
@@ -83,33 +77,32 @@ export default function RegisterAuth({ role="USER", plan="", ...props }: UserAut
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (validate()) {
 
-      setIsLoading(true)
-
-      try {
-
-        console.log(formData, role, plan);
-        
-        const user = await createUser({...formData, role, plan});
-        
-        if (user && user.status === 200) {
-          console.log("Account created successfully:", user.data);
-          setIsSubmitted(true);
-          resetForm();
-          toast.success("Account created successfully")
-          router.push(`/verifyAccount/${user.data?.id}`);
-        } else {
-          setShowNotification(true);
-          console.log(user.error);
+      if (validate(formData)) {
+        try {
+          setIsLoading(true)
+          console.log(formData, role, plan);
+          
+          const user = await createUser({...formData, role, plan});
+          
+          if (user && user.status === 200) {
+            console.log("Account created successfully:", user.data);
+            setIsSubmitted(true);
+            resetForm();
+            toast.success("Account created successfully")
+            router.push(`/verifyAccount/${user.data?.id}`);
+          } else {
+            setShowNotification(true);
+            console.log(user.error);
+          }
+        } catch (error) {
+          console.log("Error creating data:", error);
+          
+        } finally {
+          setIsLoading(false)
         }
-      } catch (error) {
-        console.log("Error creating data:", error);
-        
-      } finally {
-        setIsLoading(false)
-      }
-    } 
+
+      }  
 
   }
 

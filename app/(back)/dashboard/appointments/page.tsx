@@ -1,7 +1,5 @@
 import { getAppointments } from '@/actions/appointments'
 import AdminDisplayCard from '@/components/Dashboard/Doctor/AdminDisplayCard'
-import HomeDisplayCard from '@/components/Dashboard/Doctor/HomeDisplayCard'
-import NewButton from '@/components/Dashboard/Doctor/NewButton'
 import NewLinkButton from '@/components/Dashboard/Doctor/NewLinkButton'
 import NotAuthorized from '@/components/NotAuthorized'
 import { authOptions } from '@/lib/auth'

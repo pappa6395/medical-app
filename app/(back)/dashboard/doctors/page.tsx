@@ -36,15 +36,15 @@ const page = async () => {
 
     <div>
         <div className='flex items-center justify-end py-2 px-2 border-b border-gray-200'>
-          <div className='flex items-center gap-4'>
+          <div className='items-center gap-4 hidden'>
             <NewLinkButton title="New Doctor" href={`#`}/>
           </div>
         </div>
         {/* Display Panel */}
         <div className='mt-4'>
           <AdminDisplayCard
-            title={"Doctor"} 
-            href={`#`}
+            title={"Book a Doctor"} 
+            href={`/findDoctors`}
             count={doctors.length??0}  
           />
         </div>

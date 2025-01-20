@@ -15,7 +15,7 @@ export default function ImageColumn({
     <div className="shrink-0">
       <Image
         alt={`${accessorKey}`}
-        className="aspect-square rounded-md object-cover"
+        className="aspect-square size-10 sm:size-14 rounded-md object-cover"
         height="50"
         src={imageUrl ?? ""}
         width="50"

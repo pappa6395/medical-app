@@ -101,7 +101,7 @@ export default function Footer() {
 
     return (
         <footer className="text-gray-500 bg-slate-100 dark:bg-slate-900 
-        px-4 py-5 max-w-screen mx-auto md:px-8 mb-0">
+        px-4 py-5 max-w-screen mx-auto md:px-8 mb-0 mt-auto">
             <div className="justify-between md:flex">
                 <div className="flex-1">
                     <div className="max-w-xs">
@@ -113,25 +113,6 @@ export default function Footer() {
                             Our mission is to help people find the best doctors in their area.
                         </p>
                     </div>
-                    {/* <form 
-                        onSubmit={(e) => e.preventDefault()}
-                    >
-                        <label className="block pt-4 pb-2">
-                            Stay up to date
-                        </label>
-                        <div className="max-w-sm flex items-center border rounded-md p-1">
-                            <input 
-                                type="email"
-                                placeholder="Enter your email"
-                                className="w-full p-2.5 outline-none"
-                            />
-                            <button
-                                className="p-2.5 rounded-md text-white bg-blue-600 outline-none shadow-md focus:shadow-none sm:px-5"
-                            >
-                                Subscribe
-                            </button>
-                        </div>
-                    </form> */}
                     <div className="pt-6 sm:mt-0">
                         <ul className="flex items-center space-x-4">
                             {socialLinks.map((item, i) => {
@@ -181,22 +162,6 @@ export default function Footer() {
                 <div className="mt-4 sm:mt-0">
                     &copy; {(new Date).getFullYear()} Medical-Care All rights reserved.
                 </div>
-                {/* <div className="mt-6 sm:mt-0">
-                    <ul className="flex items-center space-x-4">
-                        {socialLinks.map((item, i) => {
-                            return (
-                                <li key={i} className="w-10 h-10 border rounded-full 
-                                flex items-center justify-center dark:bg-slate-800">
-                                    <Link href={item.href}>
-                                        <span className={`w-10 h-10 ${item.color}`}>
-                                            {item.icon}
-                                        </span>
-                                    </Link>
-                                </li>
-                            )
-                        })}
-                    </ul>
-                </div> */}
             </div>
         </footer>
     )

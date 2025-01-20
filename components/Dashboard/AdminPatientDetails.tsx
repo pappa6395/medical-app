@@ -4,7 +4,7 @@ import { ScrollArea } from '../ui/scroll-area'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../ui/tabs';
 import Image from 'next/image'
 import pdfIcon from '@/public/pdf.png'
-import { CalendarCheck, Check, CircleEllipsis, CircleX, History } from 'lucide-react';
+import { CalendarCheck, CalendarDays, Check, CircleEllipsis, CircleX, History } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import Link from 'next/link';
 import { timeAgo } from '@/utils/timeAgo';
@@ -26,21 +26,24 @@ const AdminPatientDetail = ({
 
     <div>
         <ScrollArea className="h-auto w-auto space-x-4">
-            <div className='flex items-center w-full justify-between p-4'>
+            <div className='flex md:items-center items-start w-full justify-between p-2 md:p-4'>
                 <div className=''>
                     <h2 className='scroll-m-20 text-xl 
                     font-semibold tracking-tight first:mt-0'
                     >
                         {`${patients?.firstName || "Unknown"} ${patients?.lastName || "Unknown"}`}
                     </h2>
-                    <h2 className=''>
+                    <h2 className='text-wrap w-[150px] md:w-auto'>
                         {patients?.email || ""} | {patients?.phone || ""}
                     </h2>
                 </div>
-                <div className='flex flex-col items-center'>
+                <div className='flex flex-col items-center mr-6 md:mr-0'>
                     <h2 className='scroll-m-20 text-lg 
                     font-normal tracking-tight first:mt-0'>
-                        Appointments ({appointments?.length.toString().padStart(2,'0') || 0})
+                        <span className='hidden md:block'>Appointments</span>
+                        <CalendarDays className='block md:hidden size-6' /> 
+                        ({appointments?.length.toString().padStart(2,'0') || 0})
+                        <span className='sr-only'>Appointments</span>
                     </h2>
                 </div>
             </div>
@@ -52,12 +55,12 @@ const AdminPatientDetail = ({
                     </TabsList>
                     <TabsContent value="patientdetails">
                         <div className="grid">
-                            <div className="p-4">
+                            <div className="md:p-4">
                                 <h2 className="text-sm tracking-widest 
                                 uppercase border-b pb-2 mb-1"
                                 >Patient Information
                                 </h2>
-                                <div className="grid grid-cols-2 gap-4 py-2">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 py-2">
                                     <div className="flex items-center divide-x-2 divide-gray-300">
                                         <span className="mr-3 tracking-wider font-semibold 
                                         text-slate-700 dark:text-slate-400"
@@ -144,7 +147,7 @@ const AdminPatientDetail = ({
                                         text-slate-700 dark:text-slate-400"
                                         >Medical Documents
                                         </span>
-                                        <div className="flex w-auto gap-4 p-1">
+                                        <div className="flex w-[300px] md:w-auto gap-4 p-1 overflow-hidden">
                                             {patients?.medicalDocument.map((item,i) => {
                                                 return (
                                                     <div key={i} className="flex px-2 py-1 border border-gray-200 gap-2">
@@ -155,7 +158,9 @@ const AdminPatientDetail = ({
                                                             height={18}
                                                             className="h-4 w-4 mt-1"
                                                         />
-                                                        {item || "Unknown"}
+                                                        <Link href={`${item}`}>
+                                                            {item || "Unknown"}
+                                                        </Link> 
                                                     </div>
                                                 )
                                             })}
@@ -167,7 +172,7 @@ const AdminPatientDetail = ({
                         </div>  
                     </TabsContent>
                     <TabsContent value="appointments">
-                        <div className="grid grid-cols-2">
+                        <div className="grid grid-cols-1 md:grid-cols-2">
                             {appointments?.map((item, i) => {
                             return (
                             <div key={i} className="grid col-span-1 mt-2 mr-4 cursor-pointer">

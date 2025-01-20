@@ -69,7 +69,8 @@ const FindDoctorPanel = ({
             </div>
         </div>
         <div className='w-full grid grid-cols-12 justify-center gap-4 lg:gap-10'>
-            <div className='hidden md:block md:col-span-3 shadow border border-gray-200/50 rounded-sm p-6'>
+            <div className='hidden md:block md:col-span-3 shadow border 
+            border-gray-200/50 rounded-sm p-6 dark:bg-emerald-900'>
                 <h2 className='scroll-m-20 text-xl font-semibold 
                 tracking-tight lg:text-2xl capitalize'
                 >

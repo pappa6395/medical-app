@@ -20,8 +20,6 @@ const page = async ({
     //console.log("Query:", query);
     
     const searchData = await getDoctorsBySearch(query as string)
-    //console.log("Search data:", searchData);
-    
     const doctors = searchData?.doctors || [];
     const searchServices = searchData?.services || [];
     const specialties = searchData?.specialties || [];
@@ -29,24 +27,19 @@ const page = async ({
     const allServices = (await getService()).data || [];
     const services = searchServices?.length > 0 ? searchServices : allServices
 
-    // console.log("doctors:", doctors);
-    // console.log("searchServices:", searchServices);
-    // console.log("specialties:", specialties);
-    // console.log("symptoms:", symptoms);
-    // console.log("all services", allServices);
-    // console.log("services", services);
 
   return (
 
-    <div className='p-8'>
+    <div className='p-8 dark:bg-green-800'>
         <h1 
             className='scroll-m-20 text-3xl font-extrabold 
-            tracking-tight lg:text-4xl pb-6 text-slate-700/80 dark:text-slate-400'
+            tracking-tight lg:text-4xl pb-6'
         >
             Search results for <span className='capitalize'>{query} </span>
         </h1>
         <div className='max-5-xl mx-auto grid grid-cols-12 gap-6 lg:gap-10'>
-            <div className='col-span-3 shadow border border-gray-200/50 rounded-sm p-6'>
+            <div className='hidden md:block md:col-span-3 shadow border 
+            border-gray-200/50 rounded-sm p-6 dark:bg-emerald-900'>
                 <h2 className='scroll-m-20 text-xl font-semibold 
                 tracking-tight lg:text-2xl capitalize'
                 >
@@ -59,7 +52,8 @@ const page = async ({
                                 <Link 
                                     href={`/service/${service.slug}?id=${service.id}`}
                                     key={service.id} 
-                                    className='hover:text-blue-600'
+                                    className='hover:text-blue-600 font-medium
+                                    text-lg py-3'
                                 >
                                     {service.title} &nbsp;
                                     ({service._count.doctorProfile.toString().padStart(2,"0")})

@@ -33,6 +33,9 @@ const AdditionalInfoForm = ({
         resumingDoctorData, 
     } = useOnBoardingContext();
 
+    console.log('resumingDoctorData', resumingDoctorData);
+    
+
     const pathname = usePathname()
 
     const [additionalData, setAdditionalData] = React.useState<AdditionalInfoFormProps>({
@@ -84,7 +87,7 @@ const AdditionalInfoForm = ({
 
             setIsLoading(true)
             //console.log("New Additional Data:", additionalData);
-
+            
             try {
 
                 if (isOnboarding) {

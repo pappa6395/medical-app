@@ -118,7 +118,7 @@ export async function getApplicationByTn(trackingNumber: string) {
         error: "No application found with this tracking number"
       };
     }
-    //console.log("Resuming Data Success:", resumingData);
+    console.log("Resuming Data Success:", resumingData);
     
     return {
       data: resumingData,

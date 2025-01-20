@@ -54,6 +54,7 @@ const Tuesday = ({profile, day}: {profile: any ; day: string;}) => {
                 };
                 await updateAvailabilityById(newAvailability?.id, data)
                 toast.success("Availability updated successfully");
+                
 
             } else if (profile?.id) {
                 console.log("Availablity not found");
@@ -63,6 +64,9 @@ const Tuesday = ({profile, day}: {profile: any ; day: string;}) => {
                 };
                 await createAvailability(data)
                 toast.success("Availability created successfullty");
+                setTimeout(() => {
+                    window.location.reload();
+                },500)
   
             }
 

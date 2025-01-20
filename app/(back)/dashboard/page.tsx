@@ -9,6 +9,7 @@ import { authOptions } from '@/lib/auth'
 import { AnalyticProps, Doctor } from '@/utils/types'
 import { Appointment } from '@prisma/client'
 import { getServerSession } from 'next-auth'
+import { redirect } from 'next/navigation'
 import React from 'react'
 
 
@@ -37,6 +38,9 @@ const page = async() => {
       appointments = appointmentsResponse?.data || [];
     } catch (err) {
       console.log("Failed to fetch doctor analytics:", err);
+    }
+    if (!doctors?.doctorProfile?.id) {
+      return redirect(`/login?returnUrl=/onboarding`)
     }
 
     return (
