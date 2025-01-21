@@ -1,4 +1,5 @@
-import { PageProps } from '@/.next/types/app/(meeting)/meeting/[roomId]/page';
+
+import { PageProps } from '@/.next/types/app/api/auth/[...nextauth]/route';
 import MeetingPage from '@/components/hms/MeetingPage';
 import { authOptions } from '@/lib/auth';
 import { getServerSession } from 'next-auth';

@@ -9,7 +9,7 @@ import { NextSSRPlugin } from "@uploadthing/react/next-ssr-plugin";
 import { extractRouterConfig } from "uploadthing/server";
 import { ourFileRouter } from "./api/uploadthing/core";
 import { OnboardingContextProvider } from "@/context/context";
-
+import { SpeedInsights } from "@vercel/speed-insights/next"
 
 const reStyle = Outfit({ subsets: ["latin"] })
 
@@ -87,13 +87,14 @@ export default function RootLayout({
           <ToastProvider>
               <OnboardingContextProvider>
                 <ThemeProvider
-                        attribute="class"
-                        defaultTheme="system"
-                        enableSystem
-                        disableTransitionOnChange
-                      >
-                          {children} 
+                  attribute="class"
+                  defaultTheme="system"
+                  enableSystem
+                  disableTransitionOnChange
+                >
+                  {children} 
                   </ThemeProvider>
+                  <SpeedInsights />
               </OnboardingContextProvider>
             </ToastProvider>
         </body>
